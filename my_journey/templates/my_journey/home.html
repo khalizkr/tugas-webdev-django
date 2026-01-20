@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey at Tele ITB</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav>
+        <div class="logo">Tele ITB Journey</div>
+        <button id="theme-toggle">Ganti Tema</button>
+    </nav>
+
+    <header>
+        <h1>Perjalanan Saya di Teknik Telekomunikasi ITB</h1>
+        <p>Mengeksplorasi Dunia Sinyal, Sistem, dan Komunikasi</p>
+    </header>
+
+    <main class="container">
+        <section class="experience-section">
+            <h2 class="section-title">Pengalaman & Pencapaian</h2>
+            <div class="experience-grid">
+                {% for pengalaman in pengalaman_list %}
+                <div class="experience-card">
+                    {% if pengalaman.foto %}
+                        <div class="card-image-container">
+                            <img src="{{ pengalaman.foto.url }}" alt="{{ pengalaman.judul }}" class="card-img">
+                        </div>
+                    {% endif %}
+                    <h3>{{ pengalaman.judul }}</h3>
+                    <span class="category">{{ pengalaman.kategori }}</span>
+                    <p>{{ pengalaman.deskripsi|truncatechars:150 }}</p> {# Batasi deskripsi agar tidak terlalu panjang #}
+                    {% if pengalaman.tanggal %}
+                    <p class="date">Tanggal: {{ pengalaman.tanggal|date:"d M Y" }}</p>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <p>Belum ada pengalaman yang ditambahkan. Silakan tambahkan di halaman admin!</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if momen_foto %}
+        <section class="photo-section">
+            <h2 class="section-title">Momen Paling Berkesan</h2>
+            <div class="photo-card">
+                <img src="{{ momen_foto.foto.url }}" alt="{{ momen_foto.judul }}">
+                <p class="caption">{{ momen_foto.judul }} - {{ momen_foto.deskripsi|truncatechars:100 }}</p>
+            </div>
+        </section>
+        {% endif %}
+    </main>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

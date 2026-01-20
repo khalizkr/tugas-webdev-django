@@ -1,0 +1,214 @@
+:root {
+    --primary-color: #003366; /* Biru ITB */
+    --secondary-color: #f0f2f5; /* Abu terang */
+    --accent-color: #ffcc00;   /* Kuning ITB */
+    --text-color: #333;
+    --card-bg: white;
+    --border-radius: 8px;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dark-mode {
+    --primary-color: #1a1a1a;
+    --secondary-color: #2c2c2c;
+    --accent-color: #66ccff;
+    --text-color: #e0e0e0;
+    --card-bg: #3c3c3c;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+nav .logo {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+nav button {
+    background-color: var(--accent-color);
+    color: var(--primary-color);
+    border: none;
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+nav button:hover {
+    background-color: darken(var(--accent-color), 10%);
+    transform: translateY(-2px);
+}
+
+header {
+    text-align: center;
+    padding: 100px 5%;
+    background: linear-gradient(rgba(0,51,102,0.85), rgba(0,51,102,0.85)), url('../images/itb_background.jpg') no-repeat center center/cover;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+header h1 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+}
+header p {
+    font-size: 1.4em;
+    font-style: italic;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 10px;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    background-color: var(--accent-color);
+    border-radius: 2px;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.experience-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+}
+.experience-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.experience-card h3 {
+    color: var(--primary-color);
+    margin-top: 0;
+    font-size: 1.5em;
+}
+.experience-card .category {
+    font-size: 0.9em;
+    color: #666;
+    background-color: #e9e9e9;
+    padding: 3px 8px;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+.dark-mode .experience-card .category {
+    background-color: #555;
+    color: #bbb;
+}
+.experience-card p {
+    color: var(--text-color);
+    font-size: 1.1em;
+}
+.experience-card .date {
+    font-size: 0.85em;
+    color: #888;
+    text-align: right;
+    margin-top: 15px;
+}
+
+.photo-section {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.photo-card {
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+    overflow: hidden; /* agar gambar tidak keluar */
+}
+.photo-card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    transition: transform 0.4s ease-in-out;
+    filter: grayscale(80%);
+}
+.photo-card img:hover {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+}
+.photo-card .caption {
+    font-style: italic;
+    color: var(--text-color);
+    font-size: 1.1em;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    header p {
+        font-size: 1.1em;
+    }
+    nav {
+        padding: 15px 20px;
+    }
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.card-image-container {
+    width: 100%;
+    height: 180px; /* Tentukan tinggi tetap untuk semua gambar kartu */
+    overflow: hidden;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Gambar akan terpotong rapi tanpa gepeng */
+    transition: transform 0.3s ease;
+}
+
+.experience-card:hover .card-img {
+    transform: scale(1.1); /* Efek zoom saat kartu di-hover */
+}
